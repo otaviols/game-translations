@@ -752,7 +752,7 @@
   "role.assigned_traitor": "Sen sonradan olma Hainsin: son hain düştüğünde sen hain oldun ve bu kimseye söylenmedi. Bir hain gibi öldür, sabotaj yap ve havalandırmaları kullan.",
   "lobby.role_count.traitor": "Sonradan Hain (son hain düştüğünde bir masum haine dönüşebilir; 1 veya hiç)",
   "lobby.role_chance.traitor": "Sonradan Hainin ortaya çıkma ihtimali, % olarak (boş = her zaman)",
-  "role.became_traitor": "Tüm hainler gitti ve yeni hain sen oldun. Kimse bilmiyor.",
+  "role.became_traitor": "Tüm hainler gitti ve yeni hain sen oldun. Diğerleri bir hainin ortaya çıktığını biliyor, ama kim olduğunu bilmiyor.",
   "role.deaf_blind": "Bombanın etkisi henüz geçmedi: hiçbir şey göremiyor ve duyamıyorsun.",
   "role.deafened": "Bir bomba! Hiçbir şey göremiyor ve duyamıyorsun.",
   "role.deaf_over": "Yeniden görebiliyor ve duyabiliyorsun.",

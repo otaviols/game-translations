@@ -1301,7 +1301,7 @@
   "role.assigned_traitor": "Eres el Traidor, un impostor: te convertiste en uno cuando cayó el último impostor, y nadie lo sabe. Asesina, sabotea y usa las alcantarillas como un impostor.",
   "lobby.role_count.traitor": "Traidor (cuando cae el último impostor, un tripulante puede convertirse en impostor; 1 o ninguno)",
   "lobby.role_chance.traitor": "Probabilidad de que aparezca el Traidor, en porcentaje (en blanco = siempre)",
-  "role.became_traitor": "Todos los impostores cayeron y te convertiste en el traidor. Nadie lo sabe.",
+  "role.became_traitor": "Todos los impostores cayeron y te convertiste en el traidor. Los demás saben que apareció un traidor, pero no quién.",
   "role.deaf_blind": "El efecto de la bomba aún no pasó: no puedes ver ni oír nada.",
   "role.deafened": "¡Una bomba! No ves ni oyes nada.",
   "role.deaf_over": "Volviste a ver y a oír.",

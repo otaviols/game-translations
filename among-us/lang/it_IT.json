@@ -704,7 +704,7 @@
   "role.assigned_traitor": "Sei il traditore, un impostore: sei diventato uno quando l'ultimo impostore è caduto, e a nessuno è stato detto. Uccidi, sabotaggio e usa le prese d'aria come un impostore.",
   "lobby.role_count.traitor": "Traditore (quando l'ultimo impostore cade, un compagno di equipaggio può diventare un impostore; 1 o nessuno)",
   "lobby.role_chance.traitor": "Probabilità che il traditore appaia, in percentuale (vuoto = sempre)",
-  "role.became_traitor": "Tutti gli impostori sono andati via, e tu sei diventato il traditore. Nessuno lo sa.",
+  "role.became_traitor": "Tutti gli impostori sono andati via, e tu sei diventato il traditore. Gli altri sanno che è comparso un traditore, ma non chi.",
   "role.deaf_blind": "La bomba non si è ancora sgonfiata: non puoi vedere né sentire niente.",
   "role.deafened": "Una bomba! Non puoi né vedere né sentire niente.",
   "role.deaf_over": "Puoi vedere e sentire di nuovo.",

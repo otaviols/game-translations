@@ -11,7 +11,7 @@ Confere as traduções que um pull request muda e escreve o relatório publicado
 diz nada sobre o que ela DIZ, e todo texto daqui é falado aos jogadores.
 
 The pull request is only ever read as DATA, through git objects: nothing from it is checked out or
-run. Keep it that way - the workflow runs with permission to comment, for pull requests from anyone.
+run. Keep it that way: pull requests come from anyone.
 """
 
 import json
@@ -203,7 +203,7 @@ def main():
         if not re.fullmatch(r"[0-9a-f]{40}", sha):
             raise SystemExit("not a commit: " + sha)
 
-    out, failed = ["<!-- translation-check -->", "## Translation check / Conferência da tradução", ""], False
+    out, failed = ["## Translation check / Conferência da tradução", ""], False
     # What is checked is the RESULT of merging, not the branch: a branch made last month lacks what came in
     # since, and compared directly it would seem to be deleting it.
     merge = git("merge-tree", "--write-tree", "--no-messages", base, head, ok=(0, 1))

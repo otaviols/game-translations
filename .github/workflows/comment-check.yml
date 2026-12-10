@@ -1,0 +1,51 @@
+# Posts the result of check-translation.yml on the pull request, in one comment that is updated.
+# Publica o resultado do check-translation.yml no pull request, num comentário só, que se atualiza.
+#
+# This one may comment, so it checks out nothing and runs nothing that came from the pull request: the
+# report is only a text to post. Which pull request it is comes from GitHub, never from the report.
+name: Comment the check
+
+on:
+  workflow_run:
+    workflows: [Check translation]
+    types: [completed]
+
+permissions:
+  actions: read
+  pull-requests: write
+
+jobs:
+  comment:
+    if: github.event.workflow_run.event == 'pull_request' && (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      HEAD_OWNER: ${{ github.event.workflow_run.head_repository.owner.login }}
+      HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+    steps:
+      - name: Comment
+        run: |
+          cd "$RUNNER_TEMP"
+          # By sha too: if there was a newer push, its own check will comment.
+          pr=$(gh api -X GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f "head=$HEAD_OWNER:$HEAD_BRANCH" \
+            --jq '[.[] | select(.head.sha == env.HEAD_SHA) | .number][0] // empty')
+          if [ -z "$pr" ]; then echo "No open pull request at this commit."; exit 0; fi
+          gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n report -D report
+          { echo '<!-- translation-check -->'
+            # A pull request that changes the check itself could write its own report.
+            if gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$pr/files" --jq '.[].filename' | grep -qE '^(\.github|tools)/'; then
+              echo '**This pull request changes the check itself: do not rely on the result below. / Este pedido muda a própria conferência: não confie no resultado abaixo.**'
+              echo
+            fi
+            head -c 64000 report/report.md | iconv -c -f utf-8 -t utf-8
+          } > body.md
+          id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$pr/comments" \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- translation-check -->"))) | .id' | head -n 1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@body.md --silent
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues/$pr/comments" -F body=@body.md --silent
+          fi

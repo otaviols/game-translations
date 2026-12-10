@@ -1635,7 +1635,7 @@
   "mode.squads_intro": "Modo supervivencia por equipos: los dos equipos empiezan en extremos opuestos del mapa. Mata a los jugadores del otro equipo; el juego dice quién está en el tuyo junto con su nombre, y no puedes matarlos. Gana el equipo al que aún le quede alguien vivo, aunque sea solo uno. No hay reuniones.",
   "squad.mates": "En tu equipo: {names}.",
   "squad.alone": "Estás solo en tu equipo.",
-  "squad.mate_name": "{name}, en tu equipo",
+  "squad.mate_name": "{nombre}, en tu equipo",
   "squad.score": "Vivos en tu equipo: {mine}. En el otro: {theirs}.",
   "squad.score_watching": "Vivos: {mine} contra {theirs}.",
   "squad.win": "¡Gana el equipo de {names}!",

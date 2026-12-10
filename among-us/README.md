@@ -19,9 +19,10 @@ outro idioma embutido. O resto foi feito por jogadores.
 4. In the match list, choose **Send a translation to the people who make the game** and pick it. /
    Na lista de partidas, escolha **Enviar uma tradução para quem faz o jogo** e selecione o idioma.
 
-That's it. You will get a reply inside the game when it is reviewed, and it ships with the next
-version. To update it later, edit your file and send it again. / Pronto. Você recebe uma resposta
-dentro do jogo quando ela for revisada, e ela vai na versão seguinte. Para atualizar, edite o
+That's it. You will get a reply inside the game when it is reviewed. Once accepted, players get it
+the next time they open the game. To update it later, edit your file and send it again. / Pronto. Você recebe uma resposta
+dentro do jogo quando ela for revisada. Aceita, ela chega aos jogadores na próxima vez que abrirem o
+jogo. Para atualizar, edite o
 arquivo e envie de novo.
 
 ## Keeping up with new versions / Acompanhar as versões novas
@@ -38,3 +39,6 @@ resposta no jogo).
 | en_US | English (United States) | built-in |
 | pt_BR | Português (Brasil) | built-in |
 | es_LATAM | Español | Bauti |
+| it_IT | Italiano | zoldis |
+| tr_TR | Türkçe | hayalet, arthur_morgan, Zhuge Liang |
+| zh_CN | 简体中文 | piaolidexiaofanqie |

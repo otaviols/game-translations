@@ -12,15 +12,23 @@ idioma.
 ## How to contribute / Como contribuir
 
 You do not need to know Git. Each game has a way to **send your translation from inside the game**
-(see the game's folder). The maintainer reviews it and commits it here; it ships with the next
-version of the game.
+(see the game's folder). The maintainer reviews it and commits it here; players then get it the next
+time they open the game, without waiting for a new version.
 
 Não precisa saber Git. Cada jogo tem um jeito de **enviar a tradução de dentro do próprio jogo**
-(veja a pasta do jogo). O mantenedor revisa e commita aqui; ela vai junto na versão seguinte.
+(veja a pasta do jogo). O mantenedor revisa e commita aqui; depois disso os jogadores a recebem na
+próxima vez que abrirem o jogo, sem esperar versão nova.
 
 If you do use GitHub, pull requests are welcome too: edit or add `lang/<code>.json` in the game's
 folder. / Se você usa GitHub, pull request também serve: edite ou acrescente `lang/<código>.json`
 na pasta do jogo.
+
+A few minutes after you open the pull request, an automatic check comments on it: what must be fixed,
+what is worth a look, and which keys are missing. Push the fix to the same pull request and the comment
+is updated. A person still reads the texts before accepting. / Poucos minutos depois de abrir o pull
+request, uma conferência automática comenta nele: o que precisa de conserto, o que vale olhar e as
+chaves que faltam. Mande o conserto no mesmo pull request e o comentário se atualiza. Uma pessoa ainda
+lê os textos antes de aceitar.
 
 ## Rules that apply to every game / Regras que valem para todos os jogos
 

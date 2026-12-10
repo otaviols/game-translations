@@ -1,0 +1,62 @@
+# Checks every pull request that touches a language and posts the result on it.
+# Confere todo pull request que mexe num idioma e publica o resultado nele.
+#
+# pull_request_target, and not pull_request: with the latter, a pull request from someone else's copy
+# cannot be commented on. The price is that this runs with permission to comment, so it must NEVER check
+# out or run anything from the pull request. What is checked out is this repository's own script; the
+# pull request is fetched as git objects and only read.
+name: Check translation
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+    branches: [master]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: check-translation-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PR: ${{ github.event.pull_request.number }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: master # ours, never the pull request's
+          fetch-depth: 0 # the history tells a correction from an old file sent back
+
+      - name: Check
+        id: check
+        run: |
+          git fetch -q --no-tags origin "refs/pull/$PR/head"
+          code=0
+          python3 -I tools/check_pr.py "$(git rev-parse HEAD)" "$HEAD_SHA" "$RUNNER_TEMP/report.md" > /dev/null || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          test -s "$RUNNER_TEMP/report.md"
+
+      - name: Comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # One comment, updated at every push, instead of a new one each time.
+          id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR/comments" \
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- translation-check -->"))) | .id' | head -n 1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F "body=@$RUNNER_TEMP/report.md" --silent
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F "body=@$RUNNER_TEMP/report.md" --silent
+          fi
+
+      - name: Result
+        env:
+          CODE: ${{ steps.check.outputs.code }}
+        run: |
+          if [ "$CODE" != 0 ]; then echo "There is something to fix: see the comment on the pull request."; exit 1; fi

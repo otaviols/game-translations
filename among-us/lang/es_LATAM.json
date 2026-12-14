@@ -1861,5 +1861,15 @@
   "telescope.no_rooms": "El telescopio no tiene adónde apuntar.",
   "touch.task_hold": "Para mantener la tecla, toca con un dedo y quédate quieto; sin levantarlo, arrástralo hacia un lado para mantener la flecha de ese lado.",
   "touch.task_tap": "Aquí, cada toque con un dedo es una pulsación de la tecla: toca rápido.",
-"touch.task_keys": "En el celular, en las tareas: deslizar un dedo son las flechas, tocar dos veces es Enter, tocar con dos dedos es Espacio y tocar con tres dedos abre los números."
+"touch.task_keys": "En el celular, en las tareas: deslizar un dedo son las flechas, tocar dos veces es Enter, tocar con dos dedos es Espacio y tocar con tres dedos abre los números.",
+"mode.squads_intro_three": "Modo supervivencia por equipos, con tres equipos: cada equipo empieza en un extremo del mapa. Mata a los jugadores de los otros equipos; el juego dice el equipo de cada uno junto con su nombre, y no puedes matar a nadie del tuyo. Gana el último equipo al que le quede alguien vivo. No hay reuniones.",
+  "squad.other_name": "{name}, en el equipo {team}",
+  "squad.score_mine": "Vivos en tu equipo: {mine}.",
+  "squad.score_team": "Equipo {team}: {alive}.",
+  "squad.reason_many": "Solo queda un equipo.",
+  "squad.lost_many": "Los otros equipos: {names}.",
+  "lobby.squad_count": "Equipos, en supervivencia por equipos",
+  "lobby.squad_count.two": "Dos equipos",
+  "lobby.squad_count.three": "Tres equipos (con menos de 6 jugadores, la partida usa dos)",
+  "lobby.info.squads_three": "tres equipos"
 }
